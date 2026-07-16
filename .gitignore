@@ -1,0 +1,16 @@
+# 비밀값
+.env
+*.env
+!*.env.example
+# 키/인증서
+*.key
+*.pem
+id_rsa
+id_ed25519
+*credentials*.json
+cert.pem
+# 데이터
+*.sql
+*.db
+data/
+volumes/
