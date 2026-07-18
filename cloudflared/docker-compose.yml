@@ -1,0 +1,14 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./config.yml:/etc/cloudflared/config.yml:ro
+      - /home/pi/.cloudflared/9314a671-4dea-412d-8a41-10dd7c5b49af.json:/etc/cloudflared/9314a671-4dea-412d-8a41-10dd7c5b49af.json:ro
+    networks:
+      - public_net
+networks:
+  public_net:
+    external: true

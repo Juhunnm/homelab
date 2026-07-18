@@ -14,3 +14,6 @@ cert.pem
 *.db
 data/
 volumes/
+#클라우드플레어
+.cloudflared/
+*.json

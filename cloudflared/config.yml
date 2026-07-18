@@ -1,0 +1,14 @@
+tunnel: 9314a671-4dea-412d-8a41-10dd7c5b49af
+credentials-file: /etc/cloudflared/9314a671-4dea-412d-8a41-10dd7c5b49af.json
+
+ingress:
+  # grafana.unhub.kr → grafana 컨테이너
+  - hostname: grafana.unhub.kr
+    service: http://grafana:3000
+
+  # dev-trend.unhub.kr → nginx (프론트/백엔드 라우팅은 nginx가 처리)
+  - hostname: dev-trend.unhub.kr
+    service: http://nginx-nginx-1:80
+
+  # 위에 안 걸리면 404
+  - service: http_status:404
