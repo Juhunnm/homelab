@@ -26,9 +26,8 @@ services:
     image: grafana/grafana:latest
     container_name: grafana
     environment:
-      - GF_SERVER_DOMAIN=juhunnm.duckdns.org
-      - GF_SERVER_ROOT_URL=http://juhunnm.duckdns.org/grafana/
-      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+      - GF_SERVER_DOMAIN=grafana.unhub.kr
+      - GF_SERVER_ROOT_URL=https://grafana.unhub.kr
     restart: unless-stopped
     volumes:
       - grafana-data:/var/lib/grafana
